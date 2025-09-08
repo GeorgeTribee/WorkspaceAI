@@ -338,6 +338,188 @@
             top: 6px;
         }
 
+        /* Pricing section */
+        .pricing-section {
+            max-width: 1400px;
+            width: 100%;
+            margin-top: 120px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out 1.8s both;
+        }
+
+        .pricing-header {
+            margin-bottom: 60px;
+        }
+
+        .pricing-title {
+            font-size: clamp(36px, 5vw, 48px);
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-subtitle {
+            font-size: 18px;
+            color: #9ca3af;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(15, 20, 25, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 40px 32px;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.popular {
+            border-color: #3b82f6;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 0 0 12px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+
+        .pricing-card.popular:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        .pricing-plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .pricing-plan-description {
+            color: #9ca3af;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .pricing-price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .pricing-amount {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .pricing-period {
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        .pricing-features {
+            margin-bottom: 32px;
+        }
+
+        .pricing-features h4 {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .pricing-feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pricing-feature-list li {
+            color: #d1d5db;
+            font-size: 14px;
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .pricing-feature-list li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+
+        .pricing-feature-list li.disabled {
+            color: #6b7280;
+        }
+
+        .pricing-feature-list li.disabled::before {
+            content: '❌';
+        }
+
+        .pricing-button {
+            width: 100%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .pricing-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+        }
+
+        .pricing-button.secondary {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: none;
+        }
+
+        .pricing-button.secondary:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
         /* Footer */
         .footer {
             background: rgba(15, 20, 25, 0.9);
@@ -496,6 +678,23 @@
                 padding: 40px 20px;
             }
 
+            .pricing-section {
+                margin-top: 80px;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+            }
+
+            .pricing-card.popular:hover {
+                transform: translateY(-8px);
+            }
+
             .footer {
                 padding: 40px 20px 20px;
             }
@@ -648,6 +847,82 @@
                             <li>Content optimization insights</li>
                             <li>Real-time engagement tracking</li>
                         </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="pricing-section">
+                <div class="pricing-header">
+                    <h2 class="pricing-title">Choose Your Plan</h2>
+                    <p class="pricing-subtitle">
+                        Start for free and scale as you grow. All plans include our core AI-powered features.
+                    </p>
+                </div>
+
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <h3 class="pricing-plan-name">Free</h3>
+                        <p class="pricing-plan-description">Perfect for getting started</p>
+                        <div class="pricing-price">
+                            <span class="pricing-amount">$0</span>
+                            <span class="pricing-period">/month</span>
+                        </div>
+                        <div class="pricing-features">
+                            <h4>What's included:</h4>
+                            <ul class="pricing-feature-list">
+                                <li>5 AI-powered generations per day</li>
+                                <li>Basic templates library</li>
+                                <li>Email support</li>
+                                <li>Standard processing speed</li>
+                                <li class="disabled">Advanced AI models</li>
+                                <li class="disabled">Priority support</li>
+                                <li class="disabled">Custom integrations</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-button secondary">Get Started Free</button>
+                    </div>
+
+                    <div class="pricing-card popular">
+                        <h3 class="pricing-plan-name">Beginner</h3>
+                        <p class="pricing-plan-description">Best for individuals and small teams</p>
+                        <div class="pricing-price">
+                            <span class="pricing-amount">$19</span>
+                            <span class="pricing-period">/month</span>
+                        </div>
+                        <div class="pricing-features">
+                            <h4>Everything in Free, plus:</h4>
+                            <ul class="pricing-feature-list">
+                                <li>100 AI-powered generations per day</li>
+                                <li>Premium templates library</li>
+                                <li>Advanced AI models access</li>
+                                <li>Priority email support</li>
+                                <li>Faster processing speed</li>
+                                <li>Export in multiple formats</li>
+                                <li class="disabled">Custom integrations</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-button">Start 7-Day Trial</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <h3 class="pricing-plan-name">Pro</h3>
+                        <p class="pricing-plan-description">For agencies and growing businesses</p>
+                        <div class="pricing-price">
+                            <span class="pricing-amount">$49</span>
+                            <span class="pricing-period">/month</span>
+                        </div>
+                        <div class="pricing-features">
+                            <h4>Everything in Beginner, plus:</h4>
+                            <ul class="pricing-feature-list">
+                                <li>Unlimited AI generations</li>
+                                <li>Custom brand templates</li>
+                                <li>API access & integrations</li>
+                                <li>Priority chat support</li>
+                                <li>Team collaboration tools</li>
+                                <li>Advanced analytics</li>
+                                <li>White-label options</li>
+                            </ul>
+                        </div>
+                        <button class="pricing-button">Start 7-Day Trial</button>
                     </div>
                 </div>
             </div>
